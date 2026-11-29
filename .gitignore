@@ -9,7 +9,7 @@ venv/
 !data/README.md
 !data/penil_*.csv
 .pytest_cache/
-paper/paper.log
-paper/paper.blg
-paper/paper.aux
-paper/paper.bbl
+paper/*.log
+paper/*.blg
+paper/*.aux
+paper/*.bbl

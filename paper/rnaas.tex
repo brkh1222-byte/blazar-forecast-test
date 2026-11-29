@@ -1,0 +1,74 @@
+% Short version for Research Notes of the AAS (RNAAS), written in session 3 (2026-11-29).
+% RNAAS limits: 1,500 words or fewer, an abstract, and ONE figure or ONE table (not both).
+% This file has one figure (fig1.pdf, the same as in paper.tex) and no table.
+% Compile: cd paper && tectonic rnaas.tex
+% It is a cut of paper.tex: every number here is also in paper.tex and is listed with its source in
+% paper/notes.md; scripts/check_paper_numbers.py re-derives the numbers of both files from results/.
+\documentclass[RNAAS]{aastex631}
+
+\newcommand{\Hit}{H}
+
+\begin{document}
+
+\title{How Often Would Gamma-Ray Blazar Period Forecasts Succeed by Chance?}
+
+% [AUTHORS — TBD]  Authorship is undecided. Replace the placeholder below.
+\author{[AUTHORS --- TBD]}
+\affiliation{[AFFILIATION --- TBD]}
+
+\begin{abstract}
+Pe\~nil et al.\ (2026) report that 19 of 59 (32\%) earlier forecasts of $\gamma$-ray peaks in candidate periodic blazars are supported by newer Fermi-LAT data, without a chance expectation. Their matching rule, as printed, cannot produce a miss. We fixed four candidate rules and an analysis plan before scoring public light curves of the same 30 sources. None reproduces the published verdicts (best Cohen's $\kappa=0.34$). Chance hit rates from randomly shifted forecasts are 42\%--79\%; the observed rates are 2--6 points higher, and none is significant ($p=0.17$--0.36; red-noise simulations: $p=0.12$--0.98). The test would detect sinusoids of half the flux scatter in 89\%--100\% of trials if all sources had one, but in only 10\%--28\% (exploratory) if 7 of 30 did. The published hit rate is therefore not, by itself, evidence for periodicity, and a periodic minority is not excluded.
+\end{abstract}
+
+\keywords{Blazars (164) --- Gamma-ray sources (633) --- Time series analysis (1916) --- Period search (1955) --- Red noise (1956)}
+
+\section{The published test}
+
+A forecast is a strong test of a claimed period: a real period predicts future peaks, and a chance pattern in red noise \citep{vaughan16} should not. \citet{penil26} applied it to candidate periodic blazars. With 17.3\,yr of Fermi-LAT data they checked 59 peak times that had been forecast from the first 12\,yr \citep{rico25, penil25c} for 30 sources, and found 19 (32\%) supported. Forecast agreement is part of their case for eight final candidates.
+
+Their Section 8.1 defines the test. For period $T$ and predicted time $t_{\rm pred}$, the window is $t_{\rm pred}\pm W$ with $W=0.20T$; the observed peak is the maximum flux in the window, at $t_{\rm obs}$; the forecast is supported if $|t_{\rm obs}-t_{\rm pred}|\le\max(60\,{\rm d},0.20T)$. Because $t_{\rm obs}$ lies inside the window, this always holds. Yet their Table A7 marks 40 forecasts as not supported, so a step that is not stated decides the outcome. The paper gives no chance expectation for the hit rate (no simulation, shuffle or binomial estimate); we found none in the published journal version either. A window of $\pm0.2T$ covers 40\% of a cycle, so the chance rate cannot be small.
+
+\section{Method}
+
+We used the Light Curve Repository \citep{abdollahi23} with 30-day bins, a fixed photon index and ${\rm TS}\ge4$, cut at MJD 61000 (17.3\,yr). Forecast times and verdicts are from Table A7; $T$ is the mean spacing of a source's forecasts, or the first period in their Table 1 for sources with one forecast.
+
+The analysis was written down before our light curves were downloaded and scored (the published verdicts were already known to us). Each of four candidate rules adds one condition to the printed rule. With $k_{\max}$ the brightest detected bin in the window: (R1) $k_{\max}$ is not the first or last detected bin of the window; (R2) $k_{\max}$ is brighter than the nearest detected bin on each side of the window; (R3) its flux exceeds the median plus one standard deviation of the fluxes of the first 12\,yr; (R4) the brightest bin within $\pm0.5T$ lies within the tolerance. A rule would be primary only if it agreed with the published verdicts with Cohen's $\kappa\ge0.7$ \citep{cohen60}.
+
+The statistic is the pooled hit rate $\Hit$ (supported over evaluable forecasts). The primary null, N1, keeps the light curves and shifts all forecasts of a source by one random offset in $[-T/2,T/2]$ (10,000 draws). The secondary null, N2, keeps the forecasts and replaces each light curve by 1,000 red-noise simulations \citep{emmanoulopoulos13, timmer95} with a power-law or bending power-law spectrum fitted to the first 12\,yr \citep{vaughan10}. $p$-values are one-sided. For power, sinusoids of amplitude $a$ times the flux standard deviation, peaking at the forecast times, were added to simulations (100 samples per case).
+
+\section{Results}
+
+\textit{No rule reproduces the verdicts.} Of 59 forecasts, 56 are evaluable in our data. The printed rule supports all 56. For R1--R4, $\kappa=0.23$, 0.10, 0.34 and 0.23. By our plan there is no primary rule, and all four are reported.
+
+\textit{No rule beats chance} (Figure~\ref{fig:1}a). The N1 chance rates are 71\%, 79\%, 47\% and 42\% for R1--R4; the observed rates are 73\%, 84\%, 50\% and 48\% ($p=0.36$, 0.19, 0.32, 0.17). Against red noise, $p=0.12$--0.98. In the 20 pre-specified N1 tests (other window widths, $N_{\min}$ and periods) the smallest $p$ is 0.055.
+
+\textit{Power, and its limit} (Figure~\ref{fig:1}b). If all 30 sources had a sinusoid in phase with the forecasts, the test would give $p<0.05$ in 89\%--100\% of samples for $a=0.5$. That is the most favourable case. In simulations run after the results were known (exploratory), with 7 of 30 sources periodic the power is 12\%--39\% for $a=0.5$ and 31\%--60\% for $a=2$; if in addition the forecast period is wrong by 5\% and the phase by $0.1T$, it is 10\%--28\% and 28\%--41\%.
+
+\textit{Exploratory checks.} Requiring R3 and R4 together agrees better with the published verdicts ($\kappa=0.47$) and has a chance rate of 29\%, close to the published 32\%; our rate with it is 29\% ($p=0.53$). N1 is somewhat lenient for R4: forecasts scored on unrelated light curves beat their shifted copies by 4 points on average. Twenty further N1 tests with other end dates, forecast days and R3 thresholds give $p=0.024$--0.86, one of them below 0.05 (R2 with forecasts on day 28 of the month).
+
+\begin{figure}[ht!]
+\plotone{fig1.pdf}
+\caption{(a) Pooled forecast hit rate for each matching rule. Grey bars: 68\% and 95\% ranges of the randomized-forecast null (N1); dark tick: null median; blue dot: observed rate; $p$: one-sided N1 $p$-value. Dashed line: the 19/59 of \citet{penil26}. X1 (R3 and R4) was chosen after seeing the results. (b) Fraction of 100 simulated samples, with a sinusoid injected in all 30 sources, for which the N1 test gives $p<0.05$.\label{fig:1}}
+\end{figure}
+
+\section{What this does and does not show}
+
+A 32\% hit rate is not, by itself, evidence for periodicity: under four plausible readings of the rule, chance alone gives 42\%--79\%, and 29\% under the best-agreeing rule found afterwards. A forecast test needs a completely stated rule and the chance rate under that rule.
+
+The limits are these. We did not reproduce the published verdicts and have not contacted the authors, so we cannot give the chance rate of their own procedure. The null result concerns the sample as a whole; it does not exclude a periodic minority and says little about single sources (PG\,1553+113 has three of three forecasts supported in the published table). The eight final candidates were selected partly because their forecasts agreed, so a separate test of them with these data would be biased. The analysis plan was fixed before our data were scored, but it was first made public in the same repository commit as the results.
+
+A test of the 13 new forecasts of \citet{penil26} is registered in the repository; the first can be scored in 2027 January and the last in 2030. Simulations show that it has little power. Code, plan, amendments and results: \url{https://github.com/brkh1222-byte/blazar-forecast-test} (archived at [ZENODO DOI --- TBD]).
+
+\begin{acknowledgments}
+This work uses public data from the Fermi-LAT Light Curve Repository, provided by the Fermi Science Support Center.
+
+[AI-USE STATEMENT --- TBD]
+\end{acknowledgments}
+
+\facilities{Fermi (LAT)}
+\software{NumPy \citep{numpy}, SciPy \citep{scipy}, pandas \citep{pandas}, Matplotlib \citep{matplotlib}}
+
+\bibliography{refs}{}
+\bibliographystyle{aasjournal}
+
+\end{document}
