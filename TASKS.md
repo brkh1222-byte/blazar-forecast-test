@@ -6,6 +6,11 @@
 > condition was checked on that date; the indented *Status* lines say what was found. Working
 > mode changed (see CLAUDE.md): Claude runs the project and drafts the paper, the researcher
 > edits it afterwards. Current state and next steps: `notes/STATUS.md`.
+>
+> **Update of 2026-11-29 (session 3).** No box changed. Added since: exploratory robustness and
+> referee-style checks (`scripts/robustness_extra.py`, `scripts/referee_checks.py`), a revised
+> paper that compiles, and a second pass on numbers and references. The power of the pooled test
+> against a periodic minority is low; the paper now says so.
 
 ## Phase 0: Setup
 - [x] **T0.1** Create `requirements.txt` (numpy, scipy, astropy, pandas, matplotlib, emcee, requests, tqdm) and `src/config.py`.
@@ -55,7 +60,7 @@
 - [x] **T4.1** Write `paper/notes.md` with bullet results and numbers. Claude drafts the paper text; the researcher edits it afterwards (policy of 2026-11-25; authorship and the AI-use statement are placeholders).
   - *Status:* done, with the source file of every number in the draft.
 - [x] **T4.2** Set up the RNAAS LaTeX template in `paper/`.
-  - *Status:* `paper/paper.tex` uses AASTeX 6.31. It is now a full-length draft (about 3,000 words), longer than RNAAS allows; **never compiled** (no LaTeX on this machine).
+  - *Status:* `paper/paper.tex` uses AASTeX 6.31. It is a full-length draft (roughly 4,000 words, 7 pages), longer than RNAAS allows. Compiled on 2026-11-29 with tectonic (`cd paper && tectonic paper.tex`): no errors; `paper/paper.pdf`.
 
 ## Phase 5: Part C (2027)
 - [ ] **T5.1** Write `src/score_preregistered.py`, run only after the data cutoff in the pre-registration.
