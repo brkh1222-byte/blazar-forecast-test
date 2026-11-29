@@ -1,7 +1,9 @@
 # paper/notes.md — results in bullets, and the source of every number in paper.tex
 
-Written 2026-11-25 (session 2). Each number in `paper/paper.tex` was checked against the file
-named here on that date. `results/null_calibration.json` collects most of them in one place
+Written 2026-11-25 (session 2); second pass and new entries 2026-11-29 (session 3). Each number
+in `paper/paper.tex` was checked against the file named here: the session-2 entries were
+re-checked on 2026-11-29 by recomputing them from the result files (all agree; one wording was
+corrected, see "Changes of 2026-11-29"), and the session-3 entries were checked on the same day. `results/null_calibration.json` collects most of them in one place
 (regenerate with `scripts/make_null_calibration.py`). If a result file changes, re-check this list.
 
 ## Results in bullets
@@ -11,7 +13,13 @@ named here on that date. `results/null_calibration.json` collects most of them i
 - None of four rules fixed in advance reproduces their 59 verdicts: best κ = 0.34 (R3). No primary rule.
 - Chance hit rate (N1) is 42–79% depending on the rule; observed rates are 2–6 points higher; p = 0.17–0.36.
 - Red-noise null (N2): p = 0.12–0.98. Smallest p of 20 pre-specified N1 tests: 0.055.
-- Power at half the flux scatter: 89–100%. False-positive rate 1–7%. Negative control p = 0.76–0.93.
+- Power at half the flux scatter: 89–100% **only if all 30 sources are periodic and exactly in phase**.
+  Exploratory (2026-11-29): with 7 of 30 periodic it is 12–39% (10–28% with imperfect forecasts), and
+  at most 60% (41%) even at a = 2. The pooled null does not exclude a periodic minority.
+- False-positive rate 1–7%. Negative control p = 0.76–0.93.
+- Extra exploratory checks (end date, day of month, R3 threshold, leave-one-source-out, seeds, truncated
+  forecasts dropped, censoring in N2, clustering by source): no change of conclusion; one of 20 extra
+  N1 cells has p < 0.05 (R2, day 28: p = 0.024).
 - Exploratory X1 (R3 AND R4): κ = 0.47, chance rate 29% (N1), observed 29%; published 32% is consistent.
 - Exploratory checks: κ of R3 not inflated by selection; N1 is lenient for R4; fitted forecasts on red
   noise gain 0–3 points over random-phase forecasts.
@@ -101,12 +109,50 @@ REV = `results/review_partB.json`; A7 = `data/penil_tableA7.csv`; T3 =
 | fitted forecasts, fixed T, minus random-phase | within 1 point | REV `D….difference_fixed_T_minus_real`: +0.000, −0.010, −0.003, −0.009 |
 | fitted forecasts, best T, minus random-phase | 1–3 points | REV `D….difference_best_T_minus_real`: +0.018, +0.021, +0.034, +0.013 |
 
+### Exploratory checks added in session 3 (Sec. 5.4, Table 2, abstract, Sec. 7, conclusion 4)
+
+RX = `results/robustness_extra.json` / `.csv` (`scripts/robustness_extra.py`, run 2026-11-28);
+RC = `results/referee_checks.json` (`scripts/referee_checks.py`, run 2026-11-29, 566 s, seed 20261129).
+
+| Number in paper | Value | Source |
+|---|---|---|
+| Table 2 (all 18 cells) | min–max over R1–R4 | RC `P1_power`; rows written by `scripts/make_power_table.py` → `paper/table2_rows.tex` |
+| 7 periodic, exact: a = 0.5 / a = 2 | 12%–39% / 31%–60% | RC `ideal \| periodic 7/30`: 0.16/0.32/0.12/0.39; 0.52/0.57/0.31/0.60 |
+| 7 periodic, imperfect: a = 0.5 / a = 2 (abstract "10%–28%"; "at most 41%") | 10%–28% / 28%–41% | RC `realistic \| periodic 7/30`: 0.10/0.22/0.10/0.28; 0.31/0.40/0.28/0.41 |
+| 15 periodic, imperfect: a = 0.5 / a = 2 | 19%–48% / 67%–82% | RC: 0.29/0.33/0.19/0.48; 0.67/0.77/0.72/0.82 |
+| "fewer than two thirds" (7 periodic, exact, a = 2) | max 0.60 | RC |
+| sanity: 30 periodic, exact, a = 0.5 | 0.88/0.92/0.90/1.00 | RC; registered run (other seed, PW) 0.96/0.94/0.89/1.00 |
+| imperfect-forecast settings | period error 5% r.m.s., phase error 0.1T r.m.s. | `scripts/referee_checks.py` (P1) |
+| Peñil et al. retain eight final candidates | 8 | their Table 3; T3 (8 sources) |
+| binomial standard error "up to 5 points" | sqrt(0.25/100) = 0.05 | arithmetic |
+| extra N1 tests | 20 | RX `ABC_summary.n_cells` (8 end date + 8 day + 4 R3) |
+| their p range; largest κ | 0.024–0.86; 0.43 | RX `ABC_summary`: 0.0242, 0.8554, 0.4265 (R3, end MJD 60800) |
+| R2, day 28 | p = 0.024, 50 of 56 hits | RX csv row `B_day_of_month / day 28 / R2` |
+| R1, day 28 | p = 0.86 | RX csv: 0.855 |
+| leave one source out, p range R1–R4 | 0.21–0.46, 0.07–0.25, 0.18–0.38, 0.10–0.29 | RX `D_leave_one_source_out`: 0.212–0.459, 0.069–0.255, 0.178–0.378, 0.105–0.294 |
+| seeds: change of p "less than 0.015" | max 0.014 | RX `E_seed` against N1: R1 0.344–0.358 vs 0.358; R2 0.189–0.202 vs 0.192; R3 0.308–0.319 vs 0.315; R4 0.159–0.173 vs 0.166 |
+| R4 against the 29 control pairings | control excess mean 4 points, s.d. 6; 11 of 29 at least as large | RX `F_negative_control_calibration.R4`: 0.0407, 0.0604, 11 (empirical p 0.40) |
+| forecasts with window past the last bin; left | 11; 48 forecasts, 45 evaluable | RC `P3_drop_truncated` (first case): 59 − 48 |
+| … p_N1 R1–R4; best κ | 0.27, 0.26, 0.19, 0.18; 0.41 (R3) | RC: 0.269, 0.261, 0.193, 0.179; 0.409 |
+| forecasts with ±0.5T inside data | 36 (23 dropped); p = 0.28, 0.63, 0.38, 0.53 | RC `P3` (second case): 0.285, 0.634, 0.381, 0.527 |
+| R4 in that subset | 14 of 34 hits (41%), N1 mean 41% | RC: 0.4118, 0.4099 |
+| N2 with faintest bins censored: change of null mean | +0.2 to +0.5 points | RC `P4`: 0.7103→0.7144, 0.7693→0.7723, 0.5327→0.5347, 0.3920→0.3974 |
+| … p_N2 R1–R4 (faintest censored / real pattern) | 0.46, 0.15, 0.70, 0.09 / 0.43, 0.17, 0.73, 0.12 | RC `P4` (300 simulations per source) |
+| R3 against BPL, lower tail | 0.50 vs 0.61; p = 0.052 | N2; RX `G_two_sided_N2."BPL \| R3"`: p_lower 0.0519 (two-sided 0.104) |
+| all-or-none fraction, R1–R4 (21 sources with ≥ 2 forecasts) | 62%, 67%, 62%, 52% | RC `P2_source_clustering`: 0.619, 0.667, 0.619, 0.524 |
+| … N1 expectation; p | 54%, 64%, 61%, 49%; 0.26–0.48 | RC: 0.545, 0.639, 0.612, 0.493; 0.255, 0.434, 0.479, 0.424 |
+| published verdicts: all-or-none sources | 13 of 21 (3 all, 10 none); 15 supported of 50 forecasts | RC `P2….published_verdicts` |
+| … permutation mean; fraction ≥ 13 | 10.4; 13% | RC: 10.39; 0.126 (10,000 permutations; **not** a red-noise calibration, said so in the text) |
+| fitted forecasts, fixed T: "between 0 and −1 point" | +0.000, −0.010, −0.003, −0.009 | REV (wording corrected: −0.0105 is not "within 1 point") |
+
 ### Part C (Sec. 6)
 
 | Number in paper | Value | Source |
 |---|---|---|
 | public registration date | 2026-11-24 | `git log`: commit 6d53da4, 2026-11-24 15:17 +0800 |
-| clarifications | 2026-11-25 | `preregistration/2026-11-25_amendment_2.md` §6 (**not yet committed**: the sentence is true only once the researcher commits it) |
+| clarifications | no date given in the paper | `preregistration/2026-11-25_amendment_2.md` §6. The paper now says the amendment's commit date is the date from which they count (**the amendment is still an untracked draft**; the researcher must commit it before submission and before 2027-01-28) |
+| windows open at registration; closed before it; earliest primary window | 8; 2 (closed 2026-10-27); 2026-12-31 | `--schedule` (run 2026-11-29): `win_lo_date` ≤ 2026-11-24 for 8 rows; amendment 2 §8 |
+| S5 1044+71 Part B data cover the first 3–4 months of its windows | windows open 2025-07-31 and 2025-08-31; last bin centre MJD 60998 (2025-11-19, bin ends about 2025-12-04) | `--schedule`; DL `t_last` |
 | primary set / all | 5 / 13 | `python src/score_preregistered.py --schedule`; predictions_2026.md §5 |
 | first and last scoring dates | 2027-01-28 (two forecasts); 2030-01-15 | `--schedule` |
 | dry-run numbers | see below | `results/partC_dryrun.json` |
@@ -139,30 +185,69 @@ values are fractions of samples with p < 0.05 for R1/R2/R3/R4; also in `results/
 | short low-precision run before the full run (inferred) | file creation times, amendment 2 §1 |
 | bending power-law fit on a bound for 4 of 30 sources | `results/psd_fits.csv`, model BPL: log f_b at its lower bound for 3 sources, β = 6 for 1 |
 | effect-size and grid deviations | `preregistration/2026-11-22_amendment_1.md` items 3 and 5 |
+| "a periodic minority could be missed": fewer than two thirds; at most 41% | RC `P1_power` (see the session-3 table above) |
+| power 42%–90% at a quarter of the flux scatter | PW |
+| eleven windows cut by the end date; R2 from p = 0.19 to 0.02 with day 28 | RC `P3`; RX (0.024) |
+| arXiv v1 read, published MNRAS text not compared | `notes/penil2026_rules.md` |
+| "we have not contacted the authors" | true on 2026-11-29 (`notes/email_penil_draft.md` not sent) |
 
-## References (all checked 2026-11-25)
+## References (checked 2026-11-25; all re-checked 2026-11-29)
+
+On 2026-11-29 every DOI was queried again on the Crossref API (title, journal, volume, first page,
+year and author list compared with `refs.bib`), and the five arXiv numbers on the arXiv API.
 
 | Key | Check |
 |---|---|
 | penil26 | Crossref doi:10.1093/mnras/stag1141: MNRAS 550 (3), stag1141, 2026; 6 authors match. arXiv:2606.15676 (API) matches title and authors. |
-| rico25 | Crossref doi:10.1051/0004-6361/202452495: A&A 697, A35, 2025; 7 authors match. arXiv:2412.05812 queried. |
-| penil25c | Crossref doi:10.1093/mnras/staf1598: MNRAS 543 (3), 2880–2901, 2025; 6 authors match. |
-| abdollahi23 | Crossref doi:10.3847/1538-4365/acbb6a: ApJS 265, 31, 2023; "The Fermi-LAT Lightcurve Repository". arXiv:2301.01607 queried. |
+| rico25 | Crossref doi:10.1051/0004-6361/202452495: A&A 697, A35, 2025; 7 authors match. arXiv:2412.05812 matches (journal ref A&A 697, A35). |
+| penil25c | Crossref doi:10.1093/mnras/staf1598: MNRAS 543 (3), 2880–2901, 2025; 6 authors match. arXiv:2509.14013 matches. Printed as "Peñil et al. 2025b" by the bibliography style. |
+| penil25a | Crossref doi:10.1093/mnras/staf1108: MNRAS 541 (4), 2955–2977, 2025; 8 authors match. arXiv:2211.01894 matches. Cited once, in the first sentence of the Introduction ("e.g."). |
+| abdollahi23 | Crossref doi:10.3847/1538-4365/acbb6a: ApJS 265 (2), 31, 2023; "The Fermi-LAT Lightcurve Repository"; first author Abdollahi. arXiv:2301.01607 matches. |
 | vaughan16 | Crossref doi:10.1093/mnras/stw1412: MNRAS 461, 3145–3152, 2016; 8 authors match. |
-| emmanoulopoulos13 | Crossref doi:10.1093/mnras/stt764: MNRAS 433, 907–927, 2013. |
+| emmanoulopoulos13 | Crossref doi:10.1093/mnras/stt764: MNRAS 433, 907–927, 2013; 3 authors match. |
 | vaughan10 | Crossref doi:10.1111/j.1365-2966.2009.15868.x: MNRAS 402, 307–320 (online 2009, volume year 2010). |
 | cohen60 | Crossref doi:10.1177/001316446002000104: Educ. Psychol. Meas. 20, 37–46, 1960. |
-| timmer95 | No DOI exists. A&A 300, 707 (1995). **Not machine-verified this session** (ADS needs a token); session 1 confirmed it from the Crossref reference lists of emmanoulopoulos13 and vaughan16. Check on ADS (1995A&A...300..707T) before submission. |
-| (code only) North, Curtis & Sham 2002 | Crossref doi:10.1086/341527: Am. J. Hum. Genet. 71, 439–441. Cited in `src/nulls.py`, not in the paper. |
+| timmer95 | No DOI exists. A&A 300, 707 (1995), "On generating power law noise". **Still not read from ADS itself:** on 2026-11-29 the ADS abstract page (1995A&A...300..707T) returned an empty page to a script (it needs JavaScript or an API token) and the scanned-article page gave nothing. Independent support: the documentation of the CRAN packages RobPer (`TK95`) and astrochron (`pwrLaw`) cites "Timmer, J. and König, M. (1995) On Generating Power Law Noise. Astronomy and Astrophysics, 300, 707–710" (web search, 2026-11-29), and session 1 found it in the Crossref reference lists of emmanoulopoulos13 and vaughan16. The researcher should open the ADS record once in a browser before submission. |
+| numpy | Crossref doi:10.1038/s41586-020-2649-2: Nature 585, 357–362, 2020; Harris, Millman, van der Walt, … |
+| scipy | Crossref doi:10.1038/s41592-019-0686-2: Nature Methods 17, 261–272, 2020; Virtanen, Gommers, Oliphant, … |
+| matplotlib | Crossref doi:10.1109/MCSE.2007.55: Comput. Sci. Eng. 9 (3), 90–95, 2007; Hunter. |
+| pandas | Crossref doi:10.25080/Majora-92bf1922-00a: Proc. 9th Python in Science Conf., 56–61, 2010; McKinney. |
+| (code only) North, Curtis & Sham 2002 | Crossref doi:10.1086/341527: Am. J. Hum. Genet. 71, 439–441 (checked 2026-11-25). Cited in `src/nulls.py`, not in the paper. |
 
-Not verified: that each cited paper says what the sentence citing it claims was checked only for
-penil26 (read in source) and for the standard methods papers from general knowledge; the
-researcher should confirm the claims attributed to rico25 and penil25c (that they contain the
-forecasts tested), which rest on Peñil et al.'s own description.
+Not verified: whether each cited paper says what the sentence citing it claims was checked only for
+penil26 (read in source) and for the standard methods papers from general knowledge. The
+researcher should confirm (a) the claims attributed to rico25 and penil25c (that they contain the
+forecasts tested), which rest on Peñil et al.'s own description, and (b) that penil25a, cited only
+as an example of reported periodicity candidates, fits that sentence (its title and abstract were
+not read beyond the Crossref/arXiv metadata).
+
+## Changes of 2026-11-29 (session 3: referee-style read)
+
+- **Power claim qualified** (abstract, Sec. 4.3, 5.3, 5.4, 7, conclusions 3–4). The old text said the
+  test "can detect periodic signals" (89–100% at a = 0.5). That holds only if all 30 sources are
+  periodic and exactly in phase. With 7 of 30 periodic the power is 12–39% (10–28% with imperfect
+  forecasts). The paper now says a periodic minority is not excluded.
+- New exploratory paragraphs and Table 2 in Sec. 5.4 (see the session-3 table above).
+- R4: the paper now also gives its excess against the 29 control pairings and without truncated forecasts.
+- Sec. 6: no date is claimed for the uncommitted amendment; the S5 1044+71 overlap and the two
+  windows that closed before registration are stated.
+- Sec. 7: new items (arXiv v1 only; sinusoids only; end date an assumption; many exploratory analyses);
+  "agrees only moderately" changed to "only weakly (κ = 0.34)".
+- "differences within one percentage point" corrected to "between 0 and −1 percentage point".
+- First sentence of the Introduction reworded so that it claims only what the cited titles support.
+- Software now cited (numpy, scipy, pandas, matplotlib).
+- No pre-registered number changed.
+
+## Compilation (2026-11-29)
+
+`cd paper && tectonic paper.tex` (tectonic 0.17.0 from Homebrew, AASTeX 6.31 from its bundle) compiles
+without errors, undefined references or overfull boxes; 7 pages. Table 2 is a plain `table`
+placed at the end of Sec. 5.4: as a `deluxetable` inside the two-column text it overflowed the
+column and gave "float is stuck" warnings. The abstract is about 245 words (AAS limit 250).
 
 ## Open items in the draft
 
 - `[AUTHORS — TBD]`, `[AFFILIATION — TBD]`, `[AI-USE STATEMENT — TBD]`.
-- The draft has never been compiled (no LaTeX on this machine).
-- Venue: the draft is about 3,000 words; RNAAS allows 1,500.
+- Venue: the draft is roughly 4,000 words (crude count of the body text) on 7 pages; RNAAS allows 1,500 words.
+- The amendment that Sec. 6 and Sec. 7 refer to is not committed yet.
 - UAT keyword numbers and the Zenodo DOI are unchecked/missing.
