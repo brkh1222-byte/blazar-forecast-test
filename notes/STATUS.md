@@ -67,7 +67,7 @@ Each line gives the exact command or place.
    it goes into `src/match.py` as a new rule with a new amendment.
 5. **Venue** (comparison with fees in `paper/notes.md`, "Venue"): RNAAS (free, not peer reviewed,
    use `paper/rnaas.tex`) or a refereed journal (use `paper/paper.tex`; AJ/ApJ about US$1,425).
-6. **Authors and AI statement.** Replace `[AUTHORS — TBD]`, `[AFFILIATION — TBD]` and
+6. **AI statement.** (Author block done on 30 Nov: Berkh Jadamba, Independent researcher. The full paper's subtitle was changed the same day, at the author's request, to "Chance Baselines for 59 Published Forecasts and a Registered Test of 13 New Ones"; the title no longer names Peñil et al.) Replace
    `[AI-USE STATEMENT — TBD]` in the chosen .tex file. A suggested statement and the rules it
    must satisfy are in `paper/notes.md`, "Submission material". Confirm the model name used in
    session 1.
