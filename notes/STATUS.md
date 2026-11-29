@@ -84,3 +84,10 @@ cannot finish before 2030 because it waits for future Fermi data; its code is re
 - On or after 2027-01-28: `python src/score_preregistered.py --score` (scores only what is due).
 - If the authors state their rule: implement it in `src/match.py` as a new rule, record it in an
   amendment, and re-run `scripts/run_partB.py`.
+
+## Handover note (29 Nov 2026, written before the chat session was cleared)
+
+This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 23:40, in the middle of a step, to save usage. A new session must start a fresh pilot from this file.
+- Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
+- Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
+- Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
