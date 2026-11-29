@@ -14,15 +14,15 @@ Read Peñil+2026 matching rule → reproduce 19/59 hits → red-noise and random
 data/             transcribed tables from Peñil et al. (2026); downloaded light curves (data/lcr, not committed)
 src/              analysis code (matching rules, nulls, simulations, Part C scoring)
 scripts/          run_partB.py, review_partB.py, robustness_extra.py, referee_checks.py,
-                  make_figure.py, make_null_calibration.py, make_power_table.py
+                  make_figure.py, make_null_calibration.py, make_power_table.py, check_paper_numbers.py
 tests/            pytest suite
 results/          tables, logs and figures
 preregistration/  analysis plan and dated amendments (never edited after commit)
 notes/            STATUS.md (current state), gate notes, email draft
-paper/            manuscript draft (paper.tex, paper.pdf) and paper/notes.md (source of every number)
+paper/            full paper (paper.tex/.pdf), short RNAAS version (rnaas.tex/.pdf), paper/notes.md (source of every number)
 ```
 
-## Status (29 Nov 2026)
+## Status (30 Nov 2026)
 
 - **Part B (retrospective calibration): run.** The published matching rule could not be reproduced
   (best Cohen's κ = 0.34 among four rules fixed in advance). Under each of those rules the forecasts
@@ -31,6 +31,7 @@ paper/            manuscript draft (paper.tex, paper.pdf) and paper/notes.md (so
   (for example 7 of 30 sources). See `results/reproduction.md`, `results/null_calibration.json`,
   `results/referee_checks.json` and `paper/paper.pdf` (draft, not yet reviewed by the researcher).
 - **Part C (test of the 2026 forecasts): registered, pending.** First scoring date 2027-01-28, last 2030-01-15.
+  The registered test has little power; a more sensitive additional test is drafted but not registered.
 - Current state and open questions: `notes/STATUS.md`.
 
 ## Data credit

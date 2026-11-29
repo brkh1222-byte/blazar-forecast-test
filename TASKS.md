@@ -11,6 +11,12 @@
 > referee-style checks (`scripts/robustness_extra.py`, `scripts/referee_checks.py`), a revised
 > paper that compiles, and a second pass on numbers and references. The power of the pooled test
 > against a periodic minority is low; the paper now says so.
+>
+> **Update of 2026-11-30.** T4.2: a short RNAAS version (`paper/rnaas.tex`) exists next to the
+> full paper; both compile. T5.1: an optional additional Part C test is implemented behind flags
+> and proposed in `preregistration/2026-11-29_amendment_3_DRAFT.md` (the researcher decides).
+> The test suite has 34 tests. What is left is listed in `notes/STATUS.md`, "The only things left
+> are the researcher's".
 
 ## Phase 0: Setup
 - [x] **T0.1** Create `requirements.txt` (numpy, scipy, astropy, pandas, matplotlib, emcee, requests, tqdm) and `src/config.py`.
