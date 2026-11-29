@@ -1,5 +1,21 @@
 # Research Proposal (v2, revised 22 Nov 2026)
 
+> **Note added 29 Nov 2026. This proposal is kept as written on 22 Nov 2026 and is no longer the
+> current plan.** For the present state read [`notes/STATUS.md`](notes/STATUS.md). What changed:
+>
+> - **Working mode and authorship.** The author line and "Status" below are out of date. Since
+>   25 Nov 2026 an AI assistant runs the project and drafts the paper, and the researcher edits it
+>   and is responsible for it (see `CLAUDE.md`). Authorship and the AI-use statement are undecided.
+> - **Timeline.** Part C cannot finish "in early 2027": the first forecast can be scored on
+>   2027-01-28 and the last on 2030-01-15.
+> - **Sample.** Part B uses the 30 sources and 59 forecasts of Table A7 of Peñil et al. (2026),
+>   not the 46 sources of Rico et al. (2025); `data/candidates.csv` was never built.
+> - **Result.** The published matching rule could not be reproduced, so there is no single
+>   calibrated p-value for "19 of 59". Under four candidate rules the forecasts hit about as often
+>   as chance, but the test would usually miss a periodic minority of sources.
+> - **Record.** The analysis plan is `preregistration/predictions_2026.md` with its dated
+>   amendments; where they differ from this proposal, they are what was done.
+
 ## How Often Would Chance Alone "Confirm" a Blazar Periodicity Forecast? A Null Calibration of Gamma-Ray Forecast Tests, and a Pre-Registered Test of the 2026 Predictions
 
 **Author:** Berkh (independent student researcher)
