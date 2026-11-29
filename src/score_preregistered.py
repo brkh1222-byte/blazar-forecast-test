@@ -46,7 +46,7 @@ from nulls import n1_random_phase_fast  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = RULES[1:]                       # R1..R4 (Part B found no primary rule)
-PREREG_DATE = pd.Timestamp("2026-11-22")     # date written in predictions_2026.md
+PREREG_DATE = pd.Timestamp("2026-11-24")     # public commit of predictions_2026.md (6d53da4); the file says 2026-11-22
 N1_DRAWS = 10_000
 SEED = 20261125
 MJD0 = pd.Timestamp("1858-11-17")
