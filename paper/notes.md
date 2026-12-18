@@ -412,6 +412,22 @@ Assessment (the choice is the researcher's):
 - For MNRAS (where the original paper appeared) the text would have to be moved to the MNRAS
   class; not prepared.
 
+## Changes of 2026-12-18 (plain-language abstract; background section)
+
+- Abstract of `paper.tex` rewritten in plain language, without colons; every number is unchanged
+  and `scripts/check_paper_numbers.py` still passes (38 checks). It is now about 345 words, above the
+  AAS limit of 250: shorten it before submitting to an AAS journal (a preprint has no such limit).
+- New Section 1.1, "Background from first principles" (11 short paragraphs); the old Introduction
+  is now Section 1.2. It adds no result and no new reference. Numbers in it come from the paper
+  body (12 yr, 17.3 yr, the +-0.20 T window covering 40% of a cycle, p < 0.05) or are textbook facts
+  stated without a citation, for the author to check: SMBH masses of millions to billions of solar
+  masses; Fermi-LAT observing since 2008 and scanning the whole sky about every three hours; LAT
+  photons (100 MeV and up in the LCR) carry tens of millions of times the energy of a visible photon;
+  blazars are the most numerous known class of extragalactic gamma-ray sources.
+- AI-use statement (both versions): "It wrote and debugged the analysis scripts, edited." became
+  "It wrote and debugged the analysis scripts."
+- `paper.tex` now compiles to 9 pages (was 8); `rnaas.tex` is unchanged at 3 pages.
+
 ## Open items in the draft
 
 - `[AUTHORS — TBD]`, `[AFFILIATION — TBD]`, `[AI-USE STATEMENT — TBD]`.
