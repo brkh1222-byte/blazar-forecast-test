@@ -449,3 +449,12 @@ Assessment (the choice is the researcher's):
 - Both .tex files: the Zenodo placeholder was removed, and the AI statement was replaced by the author's disclosure of
   2026-12-30, shortened. The author confirms it before release.
 - Before release: commit amendment 2 (cited twice) and `notes/additional_checks.md` (cited once).
+
+## Added 2026-12-30: the additional Part C test (amendment 3)
+| Number in Section 6 | Value | Source |
+|---|---|---|
+| Detection, wave of half the scatter, additional test | 76% | `results/partC_additional_dryrun.json`, case A, a = 0.5, detrended: 0.7575 |
+| False-alarm rate | 4%-6% | same file, a = 0, five cases: 0.044-0.058 |
+| Registered test, one forecast per source, same samples | at most 36% | same file, a = 0.5: R4 0.3575 |
+| Registered test, all 13, R4; its false-alarm rate | 54%; about 10% | same file: 0.5425; 0.105 |
+

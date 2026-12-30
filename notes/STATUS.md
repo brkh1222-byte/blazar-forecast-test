@@ -46,24 +46,10 @@ Each line gives the exact command or place.
 1. **Read the paper and make it yours.** `open paper/paper.pdf paper/rnaas.pdf`. The AAS rule is
    that AI-drafted text must be read, verified and edited by the author. Points worth your
    attention are listed in `paper/notes.md` ("Changes of 2026-11-29", "Do the cited papers say…").
-2. **Commit amendment 2** (the paper refers to it), after reading it:
-   ```
-   cd ~/Desktop/blazar-forecast-test
-   open preregistration/2026-11-25_amendment_2.md      # read; delete the "Not yet reviewed" sentence at the top
-   git add preregistration/2026-11-25_amendment_2.md
-   git commit -m "Amendment 2: hash mismatch, commit record, Part C clarifications"
-   git push origin research-plan
-   ```
-3. **Additional Part C test: yes or no, before 2027-01-28.** Read
-   `preregistration/2026-11-29_amendment_3_DRAFT.md` (§2 is the test, §4 its limits, §5 the exact
-   commands for yes and for no). If yes, also add to Section 6 of `paper/paper.tex`, after the
-   sentence ending "is not over-read.":
-   > On [DATE], before any forecast could be scored, we registered an additional test that uses
-   > the whole light curve of each source after the forecast was made: the rank correlation
-   > between the flux and a cosine template that peaks at the forecast time, pooled over the eight
-   > sources and compared with randomly shifted templates. In simulations it keeps its nominal
-   > false-positive rate and detects a sinusoid of half the flux scatter in 76\% of samples,
-   > against at most 36\% for the registered test. Both tests will be reported.
+2. **Amendment 2: committed** by the researcher on 2026-12-30 (`2691234`). Its header still says "not yet reviewed"; a dated note
+   can correct that once the researcher confirms having read it.
+3. **Additional Part C test: DONE.** Registered on 2026-12-30 as `preregistration/2026-11-29_amendment_3.md` (commit `ea85e49`,
+   committed by Claude at the researcher's request). Described in Section 6 of `paper/paper.tex`.
 4. **Email to the authors: send or not.** Text: `notes/email_penil_draft.md` (not sent; it was
    edited on 2026-11-29 by someone other than this agent and that edit is not committed). Check
    the corresponding author's address on the MNRAS page first. If they answer with their rule,
