@@ -1,4 +1,4 @@
-"""Re-derive every number in the abstract and conclusions of both paper versions from results/ and data/.
+"""Re-derive the headline numbers of both paper versions from results/ and data/.
 
     python scripts/check_paper_numbers.py        (a second or two; also run by the test suite)
 
@@ -83,20 +83,24 @@ def checks(d):
         ("power, all periodic", rf"{num['power_lo']}\\%--{num['power_hi']}\\%"),
         ("power, 7 periodic, imperfect", rf"{num['real7_lo']}\\%--{num['real7_hi']}\\%"),
     ]
-    out = [(f, "abstract", lab, pat) for f in (full, rn) for lab, pat in both_abs]
+    out = [(rn, "abstract", lab, pat) for lab, pat in both_abs]
     out += [
-        (full, "abstract", "X1 kappa", rf"\\kappa\s*=\s*{num['x1_kappa']}"),
-        (full, "abstract", "X1 chance rate", rf"chance rate of {num['x1_chance']}\\%"),
-        (full, "abstract", "13 new forecasts", rf"{num['n_new']} new forecasts"),
-        (full, "conclusions", "40 misses", rf"their {num['n_misses']} misses"),
-        (full, "conclusions", "kappa <= best", rf"\\kappa\\le{num['kappa_best']}"),
+        (full, "abstract", "19 hits in 59 (32%)", rf"{num['n_supported']} hits in {num['n_forecasts']} forecasts \({num['pct_supported']}\\%\)"),
+        (full, "abstract", "30 blazars", rf"for {num['n_sources']} blazars"),
+        (full, "abstract", "best kappa", rf"\\kappa\s*=\s*{num['kappa_best']}"),
+        (full, "abstract", "chance rates", rf"{num['chance_lo']}\\% to {num['chance_hi']}\\%"),
+        (full, "abstract", "excess in points", rf"{num['excess_lo']} to {num['excess_hi']} percentage points"),
+        (full, "abstract", "N1 p range", rf"p\s*=\s*{num['pn1_lo']}\$--{num['pn1_hi']}"),
+        (full, "abstract", "N2 p range", rf"p\s*=\s*{num['pn2_lo']}\$--{num['pn2_hi']}"),
+        (full, "abstract", "power, all periodic", rf"{num['power_lo']}\\%--{num['power_hi']}\\%"),
+        (full, "abstract", "power, 7 periodic, imperfect", rf"{num['real7_lo']}\\%--{num['real7_hi']}\\%"),
+        (full, "body", "40 misses", rf"lists {num['n_misses']} misses"),
+        (full, "body", "smallest of 20 N1 p", rf"all {num['n_grid']} planned N1 tests, \$p\$ ranged from {num['p20_min']}"),
+        (full, "body", "7 periodic, a = 2", rf"at most {num['real7_a2_hi']}\\%"),
+        (full, "body", "X1 kappa", rf"\\kappa\s*=\s*{num['x1_kappa']}"),
+        (full, "body", "X1 chance rate", rf"chance rate is {num['x1_chance']}\\%"),
+        (full, "body", "8 sources, 13 new forecasts", rf"registered a test of the first predicted peak in all {num['n_new']} cases"),
         (full, "conclusions", "chance range", rf"{num['chance_lo']}\\% to {num['chance_hi']}\\%"),
-        (full, "conclusions", "X1 chance", rf"is {num['x1_chance']}\\% for the best-agreeing rule"),
-        (full, "conclusions", "smallest of 20 N1 p", rf"p\\ge{num['p20_min']}\$ in all {num['n_grid']} pre-specified"),
-        (full, "conclusions", "smallest N2 p", rf"p\\ge{num['pn2_lo']}\$ against red noise"),
-        (full, "conclusions", "power >= 89%", rf"at least {num['power_lo']}\\%"),
-        (full, "conclusions", "7 periodic", rf"{num['real7_lo']}\\%--{num['real7_hi']}\\%"),
-        (full, "conclusions", "7 periodic, a = 2", rf"at most {num['real7_a2_hi']}\\%"),
         (full, "conclusions", "32% hit rate", rf"A {num['pct_supported']}\\% hit rate"),
         (full, "conclusions", "13 new forecasts", rf"the {num['n_new']} new forecasts"),
         (rn, "conclusions", "32% hit rate", rf"A {num['pct_supported']}\\% hit rate"),
@@ -115,6 +119,7 @@ def main(verbose=True):
     tex = {f: (ROOT / "paper" / f).read_text() for f in ("paper.tex", "rnaas.tex")}
     parts = {
         ("paper.tex", "abstract"): part(tex["paper.tex"], r"\begin{abstract}", r"\end{abstract}"),
+        ("paper.tex", "body"): part(tex["paper.tex"], r"\section{Introduction}", r"\section{Conclusions}"),
         ("paper.tex", "conclusions"): part(tex["paper.tex"], r"\section{Conclusions}", r"\begin{acknowledgments}"),
         ("rnaas.tex", "abstract"): part(tex["rnaas.tex"], r"\begin{abstract}", r"\end{abstract}"),
         ("rnaas.tex", "conclusions"): part(tex["rnaas.tex"], r"\section{What this does and does not show}",

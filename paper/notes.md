@@ -436,3 +436,16 @@ Assessment (the choice is the researcher's):
 - The amendment that Sec. 6 and Sec. 7 refer to (amendment 2) is not committed yet.
 - If the researcher registers the additional Part C test (amendment 3 draft), add one sentence to
   Sec. 6 of `paper.tex`; a suggested sentence is in `notes/STATUS.md`.
+
+## Changes of 2026-12-30 (short version)
+
+- `paper.tex` rewritten in the shorter, plainer style of the author's bh-outburst-decay v3 and gaia-dr4-periodic-quasars v4:
+  9 pages to 5. No analysis changed. Every number was already in the long version (git 6d30022), except the worked
+  example in Sec. 2 (0.20 x 1000 d = 200 d). The five data rows of Table 1 are identical. All citations are kept.
+- The abstract, the opening of the Introduction and "Why I chose this method" follow the author's PDF of 2026-12-30.
+- The full text of the exploratory checks moved to `notes/additional_checks.md`, which the paper cites.
+  Section numbers in the audit above refer to the long version.
+- `scripts/check_paper_numbers.py` follows the new wording; it still derives the values from `results/`.
+- Both .tex files: the Zenodo placeholder was removed, and the AI statement was replaced by the author's disclosure of
+  2026-12-30, shortened. The author confirms it before release.
+- Before release: commit amendment 2 (cited twice) and `notes/additional_checks.md` (cited once).

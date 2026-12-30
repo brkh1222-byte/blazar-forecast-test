@@ -36,6 +36,9 @@ Fermi data; its code is ready.
   read through an automated reader instead. A two-minute look by eye is still worth it.
 - The Open Journal of Astrophysics author page and its fees could not be read.
 
+**Update 2026-12-30:** the paper was shortened from 9 pages to 5 (see `paper/notes.md`, "Changes of 2026-12-30"). Items 6
+(AI statement) and 7 (Zenodo placeholder) below are done in the text; the author still has to confirm the disclosure.
+
 ## The only things left are the researcher's
 
 Each line gives the exact command or place.
