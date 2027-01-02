@@ -46,8 +46,8 @@ Each line gives the exact command or place.
 1. **Read the paper and make it yours.** `open paper/paper.pdf paper/rnaas.pdf`. The AAS rule is
    that AI-drafted text must be read, verified and edited by the author. Points worth your
    attention are listed in `paper/notes.md` ("Changes of 2026-11-29", "Do the cited papers say…").
-2. **Amendment 2: committed** by the researcher on 2026-12-30 (`2691234`). Its header still says "not yet reviewed"; a dated note
-   can correct that once the researcher confirms having read it.
+2. **Amendment 2: committed** by the researcher on 2026-12-30 (`2691234`). The researcher confirmed on 2027-01-02
+   having read it in full; `preregistration/2027-01-02_note_amendment_2.md` corrects its outdated status wording.
 3. **Additional Part C test: DONE.** Registered on 2026-12-30 as `preregistration/2026-11-29_amendment_3.md` (commit `ea85e49`,
    committed by Claude at the researcher's request). Described in Section 6 of `paper/paper.tex`.
 4. **Email to the authors: send or not.** Text: `notes/email_penil_draft.md` (not sent; it was
@@ -60,7 +60,8 @@ Each line gives the exact command or place.
    `[AI-USE STATEMENT — TBD]` in the chosen .tex file. A suggested statement and the rules it
    must satisfy are in `paper/notes.md`, "Submission material". Confirm the model name used in
    session 1.
-7. **Zenodo DOI.** Steps in `paper/notes.md`, "Zenodo archive" (merge to `main`, switch the
+7. **Zenodo: DONE.** Paper published 2027-01-02, DOI 10.5281/zenodo.25487735 (all versions: 10.5281/zenodo.25487734). Earlier plan for
+   archiving the repository itself: Steps in `paper/notes.md`, "Zenodo archive" (merge to `main`, switch the
    repository on at zenodo.org, publish a GitHub release, paste the DOI into both .tex files;
    decide whether to upload `data/lcr/`).
 8. **Two quick looks by eye:** the journal PDF of Peñil et al. (Sec. 8.1, Table A7, Table 3) at
